@@ -356,8 +356,170 @@ em {
 .cabecalho__marca:focus-visible img {
   opacity: 1;
 }
-.cabecalho__menu {
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Menu ---------- */
+.menu {
   display: none;
+}
+.menu > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Fio dourado no item da seção visível e ao passar o mouse */
+.menu > a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0.55rem;
+  left: 0;
+  height: 1px;
+  background: var(--dourado);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+.menu > a[aria-current='true']::after,
+.menu > a:focus-visible::after {
+  transform: scaleX(1);
+}
+/* Espera um instante antes de voltar ao item atual, para o fio não piscar ao mover o mouse */
+.menu > a[aria-current='true']::after {
+  transition-delay: 0.25s;
+}
+@media (hover: hover) {
+  .menu > a:hover::after {
+    transform: scaleX(1);
+  }
+  .menu:has(> a:hover) > a[aria-current='true']:not(:hover)::after {
+    transform: scaleX(0);
+    transition-delay: 0s;
+  }
+}
+.menu:has(> a:focus-visible) > a[aria-current='true']:not(:focus-visible)::after {
+  transform: scaleX(0);
+  transition-delay: 0s;
+}
+
+/* Botão "Menu" (celular e tablet) */
+.menu-botao {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .menu-recolhivel .menu-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(81, 71, 63, 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--marrom);
+    font: 500 0.75rem/1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  .menu-recolhivel .menu-botao:hover {
+    border-color: var(--marrom);
+  }
+
+  .menu-botao__icone,
+  .menu-botao__icone::before,
+  .menu-botao__icone::after {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .menu-botao__icone {
+    position: relative;
+  }
+  .menu-botao__icone::before,
+  .menu-botao__icone::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .menu-botao__icone::before {
+    top: -5px;
+  }
+  .menu-botao__icone::after {
+    top: 5px;
+  }
+  .menu-aberto .menu-botao__icone {
+    background: transparent;
+  }
+  .menu-aberto .menu-botao__icone::before {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-aberto .menu-botao__icone::after {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .menu-recolhivel .menu {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    right: var(--margem);
+    left: var(--margem);
+    display: none;
+    flex-direction: column;
+    padding: 0.5rem 1.25rem 0.75rem;
+    border: 1px solid rgba(187, 161, 107, 0.5);
+    border-radius: 1rem;
+    background: var(--off-white);
+    box-shadow: 0 24px 60px -30px rgba(81, 71, 63, 0.45);
+  }
+  .menu-aberto .menu {
+    display: flex;
+  }
+  .menu-recolhivel .menu > a {
+    min-height: 3rem;
+    border-bottom: 1px solid var(--champagne);
+  }
+  .menu-recolhivel .menu > a:last-child {
+    border-bottom: 0;
+  }
+  .menu-recolhivel .menu > a::after {
+    right: auto;
+    bottom: 0.7rem;
+    width: 2rem;
+  }
+
+  /* Com o menu aberto, o cabeçalho ganha fundo e mostra a marca */
+  .cabecalho.menu-aberto {
+    background: rgba(249, 246, 241, 0.97);
+    border-bottom-color: var(--champagne);
+  }
+  .cabecalho.menu-aberto .cabecalho__marca img,
+  .cabecalho.menu-aberto .cabecalho__nome {
+    opacity: 1;
+  }
+}
+
+/* Nome ao lado do monograma some em telas muito estreitas para caber "Menu" e "Agendar" */
+@media (max-width: 420px) {
+  .cabecalho__nome {
+    display: none;
+  }
 }
 
 /* ---------- Início ---------- */
@@ -1055,20 +1217,14 @@ em {
 }
 
 @media (min-width: 960px) {
-  .cabecalho__menu {
+  .cabecalho__barra {
+    gap: 2rem;
+  }
+  .menu {
     display: flex;
     align-items: center;
     gap: 2rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .cabecalho__menu a {
-    text-decoration: none;
-  }
-  .cabecalho__menu a:hover {
-    color: var(--taupe);
+    margin-left: auto;
   }
 }
 
