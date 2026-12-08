@@ -972,6 +972,33 @@ em {
   text-underline-offset: 4px;
 }
 
+/* Crédito de desenvolvimento: discreto, para não competir com a marca */
+.rodape__credito {
+  margin-top: 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.rodape__credito a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.rodape__credito:has(a:hover),
+.rodape__credito:has(a:focus-visible) {
+  opacity: 1;
+}
+.rodape__credito a:hover,
+.rodape__credito a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 /* ---------- Páginas legais ---------- */
 .legal {
   padding: 2.5rem 0 4rem;
